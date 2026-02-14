@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HappyQuestion - Music Edition</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f06292;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* --- HOME PAGE STYLE --- */
+        #home-page {
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .heart-icon-top {
+            font-size: 80px;
+            color: #ffb1c1;
+            margin-bottom: 20px;
+        }
+
+        .greeting {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .white-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: block;
+            width: 85%;
+            margin: 15px auto;
+            padding: 18px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #e91e63, #ad1457);
+            color: white;
+        }
+
+        .btn-no {
+            background-color: #cfd8dc;
+            color: #546e7a;
+            position: relative; /* Necessary for the dodge movement */
+        }
+
+        /* --- CELEBRATION PAGE --- */
+        #heart-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: rotate(-45deg) scale(1); }
+            15% { transform: rotate(-45deg) scale(1.1); }
+            30% { transform: rotate(-45deg) scale(1); }
+            45% { transform: rotate(-45deg) scale(1.2); }
+            100% { transform: rotate(-45deg) scale(1); }
+        }
+
+        .big-heart {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            background-color: #ff0000;
+            transform: rotate(-45deg);
+            animation: heartbeat 2.5s infinite ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .big-heart::before, .big-heart::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background-color: #ff0000;
+            border-radius: 50%;
+        }
+        .big-heart::before { top: -140px; left: 0; }
+        .big-heart::after { top: 0; left: 140px; }
+
+        .heart-inner-text {
+            position: relative;
+            z-index: 20;
+            transform: rotate(45deg);
+            color: white;
+            font-size: 1rem;
+            font-weight: 100;
+            text-align: center;
+        }
+
+        .float {
+            position: absolute;
+            top: -50px;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="mySong" loop>
+        <source src="AUDIO1.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div id="home-page">
+        <div class="heart-icon-top">❤️</div>
+        <div class="greeting">Hey Manuluu! 💕</div>
+        
+        <div class="white-card">
+            <div class="question-text">Will you be my Valentine?</div>
+            <button class="btn btn-yes" onclick="goNext()">YES ❤️</button>
+            <button class="btn btn-no" id="noBtn" onmouseover="dodge()">NO 😅</button>
+        </div>
+        <div style="color: white; margin-top: 25px;">Choose wisely! ✨</div>
+    </div>
+
+    <div id="heart-page">
+        <div class="big-heart">
+            <div class="heart-inner-text">Hii manuluu !! Iam veryhappy that iam part of your valentine.I hope manam eppudu elane happy ga untam ani anukuntunna madam.Elane eppudu navvutuu navvistuu happy ga.Tittukoni malli kalisipoye ala ala navvutu happy ga untam ani...NEE kallu baguntaye navvu baguntundhi kadhu nvu baguntavvvv ne alaka baguntundhii ne kopm baguntundhiii❤️ LOVE YOU SOO MUCH MANULUUU💕💕 </div>
+        </div>
+    </div>
+
+    <script>
+        function goNext() {
+            // Play the song
+            const song = document.getElementById('mySong');
+            song.play().catch(error => {
+                console.log("Audio play failed. Browser might require manual interaction.", error);
+            });
+
+            // Switch pages
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('heart-page').style.display = 'flex';
+            document.body.style.backgroundColor = '#ffc0cb';
+            startAnimation();
+        }
+
+        function dodge() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function startAnimation() {
+            const symbols = ['🎀', '🦄', '❤️'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('float');
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + "vw";
+                const dur = Math.random() * 3 + 2;
+                el.style.animationDuration = dur + "s";
+                el.style.fontSize = "30px";
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), dur * 1000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
